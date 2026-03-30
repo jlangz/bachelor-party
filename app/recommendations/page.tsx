@@ -12,6 +12,7 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Plus, Map, List } from 'lucide-react';
 import { toast } from 'sonner';
+import { isDemoMode, showDemoToast } from '@/lib/demo-mode';
 
 export default function RecommendationsPage() {
   const { user, isLoading } = useAuth();
@@ -54,6 +55,7 @@ export default function RecommendationsPage() {
   };
 
   const handleAddRecommendation = async (formData: RecommendationFormData) => {
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch('/api/recommendations', {
         method: 'POST',
@@ -78,7 +80,7 @@ export default function RecommendationsPage() {
 
   const handleLikeToggle = async (recId: string, currentlyLiked: boolean) => {
     if (!user) return;
-
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       if (currentlyLiked) {
         // Unlike
@@ -121,7 +123,7 @@ export default function RecommendationsPage() {
 
   const handleCommentAdd = async (recId: string, comment: string) => {
     if (!user) return;
-
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch(`/api/recommendations/${recId}/comments`, {
         method: 'POST',
@@ -147,6 +149,7 @@ export default function RecommendationsPage() {
   };
 
   const handleCommentDelete = async (commentId: string) => {
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch(`/api/recommendations/comments/${commentId}`, {
         method: 'DELETE',
@@ -166,6 +169,7 @@ export default function RecommendationsPage() {
   };
 
   const handleDelete = async (recId: string) => {
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch(`/api/recommendations/${recId}`, {
         method: 'DELETE',
@@ -214,7 +218,7 @@ export default function RecommendationsPage() {
               Restaurants, bars, and spots recommended by the group
             </p>
           </div>
-          {!showAddForm && (
+          {!isDemoMode && !showAddForm && (
             <Button onClick={() => setShowAddForm(true)} size="lg">
               <Plus className="w-5 h-5 mr-2" />
               Add Place

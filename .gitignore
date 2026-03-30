@@ -48,3 +48,4 @@ CLAUDE.md
 .claude.json
 /.claude
 .env*.local
+.mcp.json

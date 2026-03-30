@@ -8,6 +8,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Button } from '@/components/ui/button';
 import { supabase, Activity } from '@/lib/supabase';
 import { toast } from 'sonner';
+import { isDemoMode, showDemoToast } from '@/lib/demo-mode';
 import { DollarSign, Clock, Save, MapPin, Info } from 'lucide-react';
 import * as Icons from 'lucide-react';
 
@@ -125,6 +126,7 @@ export default function ActivitiesPage() {
 
   const handleSave = async () => {
     if (!user) return;
+    if (isDemoMode) { showDemoToast(); return; }
 
     setSaving(true);
 

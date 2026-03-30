@@ -14,9 +14,11 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
+const groomName = process.env.NEXT_PUBLIC_GROOM_NAME || 'Jake';
+
 export const metadata: Metadata = {
-  title: "Jakob's Bachelor Party - Vegas Nov 14-16",
-  description: "RSVP and event information for Jakob's bachelor party weekend in Las Vegas",
+  title: `${groomName}'s Bachelor Party`,
+  description: `RSVP and event information for ${groomName}'s bachelor party weekend`,
 };
 
 export default function RootLayout({

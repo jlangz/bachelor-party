@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
 import { displayPhoneNumber, updateUserProfile } from '@/lib/auth-utils';
 import { toast } from 'sonner';
+import { isDemoMode, showDemoToast } from '@/lib/demo-mode';
 import { User, Save, Phone, Mail, MessageSquare } from 'lucide-react';
 
 export default function ProfilePage() {
@@ -67,6 +68,7 @@ export default function ProfilePage() {
     e.preventDefault();
 
     if (!user) return;
+    if (isDemoMode) { showDemoToast(); return; }
 
     const trimmedName = name.trim();
     const trimmedEmail = email.trim();

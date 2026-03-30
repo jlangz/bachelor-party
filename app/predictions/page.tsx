@@ -12,6 +12,7 @@ import { Badge } from '@/components/ui/badge';
 import { PredictionWithDetails, UserPredictionStats } from '@/lib/supabase';
 import { Trophy, TrendingUp, Target, Flame } from 'lucide-react';
 import { toast } from 'sonner';
+import { isDemoMode, showDemoToast } from '@/lib/demo-mode';
 
 export default function PredictionsPage() {
   const { user, isLoading } = useAuth();

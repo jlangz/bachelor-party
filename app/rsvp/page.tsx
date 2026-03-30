@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { supabase, RSVP, AttendanceStatus, SleepingArrangement, EventInfo } from '@/lib/supabase';
 import { toast } from 'sonner';
+import { isDemoMode, showDemoToast } from '@/lib/demo-mode';
 import { CheckCircle2, XCircle, HelpCircle, Bed, Save } from 'lucide-react';
 
 export default function RSVPPage() {
@@ -90,6 +91,7 @@ export default function RSVPPage() {
 
   const handleSave = async () => {
     if (!user) return;
+    if (isDemoMode) { showDemoToast(); return; }
 
     setSaving(true);
 
@@ -243,7 +245,7 @@ export default function RSVPPage() {
               {sleepingArrangement === 'house_bed' && (
                 <div className="mt-4 p-4 bg-yellow-500/10 border border-yellow-500/50 rounded-lg">
                   <p className="text-sm text-yellow-200">
-                    <strong>Note:</strong> AirBnB is mostly filled by the groom, and groomsmen. If you want a bed here, confirm with Jakob.
+                    <strong>Note:</strong> AirBnB is mostly filled by the groom, and groomsmen. If you want a bed here, confirm with {process.env.NEXT_PUBLIC_GROOM_NAME || 'the groom'}.
                   </p>
                 </div>
               )}

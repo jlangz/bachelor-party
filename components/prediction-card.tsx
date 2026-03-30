@@ -9,6 +9,7 @@ import { Badge } from '@/components/ui/badge';
 import { PredictionWithDetails } from '@/lib/supabase';
 import { Clock, TrendingUp, Users, CheckCircle2, XCircle, Trophy, Flame } from 'lucide-react';
 import { toast } from 'sonner';
+import { isDemoMode, showDemoToast } from '@/lib/demo-mode';
 
 type PredictionCardProps = {
   prediction: PredictionWithDetails;
@@ -46,6 +47,7 @@ export function PredictionCard({ prediction, userId, onBetPlaced, userPoints = 1
   const canBet = isOpen && !deadlinePassed && !bettingNotYetOpen;
 
   const handleSubmitBet = async () => {
+    if (isDemoMode) { showDemoToast(); return; }
     const points = parseInt(pointsWagered) || 0;
 
     if (!selectedOption || points <= 0) {

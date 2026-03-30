@@ -9,7 +9,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { toast } from 'sonner';
-import { Dices } from 'lucide-react';
+import { Dices, Eye } from 'lucide-react';
+import { isDemoMode } from '@/lib/demo-mode';
 
 export default function Home() {
   const { user, setUser, isLoading } = useAuth();
@@ -18,6 +19,24 @@ export default function Home() {
   const [name, setName] = useState('');
   const [showNameInput, setShowNameInput] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleDemoLogin = async () => {
+    setIsSubmitting(true);
+    try {
+      const { user: demoUser, error } = await loginOrCreateUser('5551234567');
+      if (demoUser) {
+        setUser(demoUser);
+        toast.success('Welcome to the demo!');
+        router.push('/dashboard');
+      } else if (error) {
+        toast.error(error);
+      }
+    } catch {
+      toast.error('Something went wrong.');
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
 
   // Redirect if already logged in
   useEffect(() => {
@@ -121,25 +140,37 @@ export default function Home() {
             </div>
           </div>
           <h1 className="text-4xl font-bold tracking-tight text-primary">
-            Jakob&apos;s Bachelor Party
+            {process.env.NEXT_PUBLIC_GROOM_NAME || 'Jake'}&apos;s Bachelor Party
           </h1>
-          <p className="text-xl text-muted-foreground">Las Vegas, Nov 14-16</p>
+          <p className="text-xl text-muted-foreground">Scottsdale, AZ · May 15-17</p>
         </div>
 
         {/* Login/Signup Card */}
         <Card className="border-border/50 shadow-2xl">
           <CardHeader>
             <CardTitle className="text-2xl">
-              {showNameInput ? 'Almost There!' : 'Get Started'}
+              {isDemoMode ? 'Demo Mode' : showNameInput ? 'Almost There!' : 'Get Started'}
             </CardTitle>
             <CardDescription>
-              {showNameInput
+              {isDemoMode
+                ? 'Click below to explore the app with sample data'
+                : showNameInput
                 ? 'Enter your name to complete registration'
                 : 'Enter your phone number to Log In!'}
             </CardDescription>
           </CardHeader>
           <CardContent>
-            {!showNameInput ? (
+            {isDemoMode ? (
+              <div className="space-y-4">
+                <Button onClick={handleDemoLogin} className="w-full" size="lg" disabled={isSubmitting}>
+                  <Eye className="w-5 h-5 mr-2" />
+                  {isSubmitting ? 'Loading...' : 'View Demo'}
+                </Button>
+                <p className="text-xs text-muted-foreground text-center">
+                  You&apos;ll be logged in as a sample guest to explore all features
+                </p>
+              </div>
+            ) : !showNameInput ? (
               <form onSubmit={handlePhoneSubmit} className="space-y-4">
                 <div className="space-y-2">
                   <Label htmlFor="phone">Phone Number</Label>

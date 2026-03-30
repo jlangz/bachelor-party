@@ -11,6 +11,7 @@ import { Label } from '@/components/ui/label';
 import { supabase, User, RSVP, ActivitySignup } from '@/lib/supabase';
 import { displayPhoneNumber } from '@/lib/auth-utils';
 import { toast } from 'sonner';
+import { isDemoMode } from '@/lib/demo-mode';
 import { Shield, Users, Bed, Trophy, Download, Lock } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { InvitedUsersManager } from '@/components/invited-users-manager';
@@ -121,6 +122,8 @@ export default function AdminPage() {
   useEffect(() => {
     if (!isLoading && !user) {
       router.push('/');
+    } else if (!isLoading && isDemoMode) {
+      router.push('/dashboard');
     } else if (!isLoading && user && user.role !== 'admin') {
       toast.error('You do not have admin access');
       router.push('/dashboard');

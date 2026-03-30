@@ -10,6 +10,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Plus, Search } from 'lucide-react';
 import { toast } from 'sonner';
+import { isDemoMode, showDemoToast } from '@/lib/demo-mode';
 
 interface PostUser {
   id: string;
@@ -70,6 +71,7 @@ export default function PostsPage() {
   };
 
   const handleAddPost = async (formData: PostFormData) => {
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch('/api/posts', {
         method: 'POST',
@@ -94,7 +96,7 @@ export default function PostsPage() {
 
   const handleEditPost = async (formData: PostFormData) => {
     if (!editingPost) return;
-
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch(`/api/posts/${editingPost.id}`, {
         method: 'PUT',
@@ -119,7 +121,7 @@ export default function PostsPage() {
 
   const handleLikeToggle = async (postId: string, currentlyLiked: boolean) => {
     if (!user) return;
-
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       if (currentlyLiked) {
         const response = await fetch(`/api/posts/${postId}/like?userId=${user.id}`, {
@@ -160,7 +162,7 @@ export default function PostsPage() {
 
   const handleCommentAdd = async (postId: string, comment: string) => {
     if (!user) return;
-
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch(`/api/posts/${postId}/comments`, {
         method: 'POST',
@@ -186,6 +188,7 @@ export default function PostsPage() {
   };
 
   const handleCommentDelete = async (commentId: string) => {
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch(`/api/posts/comments/${commentId}`, {
         method: 'DELETE',
@@ -204,6 +207,7 @@ export default function PostsPage() {
   };
 
   const handleDelete = async (postId: string) => {
+    if (isDemoMode) { showDemoToast(); return; }
     try {
       const response = await fetch(`/api/posts/${postId}`, {
         method: 'DELETE',
@@ -257,7 +261,7 @@ export default function PostsPage() {
               Share updates, thoughts, and discussions with the group
             </p>
           </div>
-          {!showAddForm && !editingPost && (
+          {!isDemoMode && !showAddForm && !editingPost && (
             <Button onClick={() => setShowAddForm(true)} size="lg">
               <Plus className="w-5 h-5 mr-2" />
               New Post

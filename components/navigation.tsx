@@ -6,6 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/lib/auth-context';
 import { Button } from './ui/button';
 import { Home, Info, Calendar, Trophy, Shield, LogOut, Dices, User, Users, MapPin, Target, Menu, X, MessageSquare } from 'lucide-react';
+import { isDemoMode } from '@/lib/demo-mode';
 
 export function Navigation() {
   const pathname = usePathname();
@@ -33,7 +34,10 @@ export function Navigation() {
   ];
 
   const visibleNavItems = navItems.filter(
-    (item) => item.href !== '/admin' || (user && user.role === 'admin')
+    (item) => {
+      if (item.href === '/admin') return !isDemoMode && user && user.role === 'admin';
+      return true;
+    }
   );
 
   return (
@@ -43,7 +47,7 @@ export function Navigation() {
           {/* Logo */}
           <Link href="/dashboard" className="flex items-center gap-2 text-primary font-bold">
             <Dices className="w-6 h-6" />
-            <span className="hidden sm:inline">Jakob&apos;s Bachelor Party</span>
+            <span className="hidden sm:inline">{process.env.NEXT_PUBLIC_GROOM_NAME || 'Jake'}&apos;s Bachelor Party</span>
             <span className="sm:hidden">JBP</span>
           </Link>
 
